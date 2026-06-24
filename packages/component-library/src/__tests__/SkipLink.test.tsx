@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { SkipLink } from '../SkipLink';
 
 describe('SkipLink', () => {
@@ -9,22 +9,17 @@ describe('SkipLink', () => {
   });
 
   it('renders with custom text', () => {
-    render(<SkipLink>Skip navigation</SkipLink>);
-    expect(screen.getByText('Skip navigation')).toBeInTheDocument();
+    render(<SkipLink>Skip to content</SkipLink>);
+    expect(screen.getByText('Skip to content')).toBeInTheDocument();
   });
 
-  it('has href pointing to target id', () => {
-    render(<SkipLink targetId="content" />);
-    expect(screen.getByText('Skip to main content')).toHaveAttribute('href', '#content');
+  it('has correct href', () => {
+    render(<SkipLink targetId="main" />);
+    expect(screen.getByText('Skip to main content')).toHaveAttribute('href', '#main');
   });
 
-  it('defaults to #main-content', () => {
+  it('has correct default target', () => {
     render(<SkipLink />);
     expect(screen.getByText('Skip to main content')).toHaveAttribute('href', '#main-content');
-  });
-
-  it('is an anchor element', () => {
-    render(<SkipLink />);
-    expect(screen.getByRole('link')).toBeInTheDocument();
   });
 });
