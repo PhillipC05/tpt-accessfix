@@ -6,3 +6,4 @@ export * from './remediation.js';
 export * from './frameworks.js';
 export * from './reports.js';
 export * from './ast.js';
+export * from './educational/explanations.js';

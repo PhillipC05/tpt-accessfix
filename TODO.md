@@ -316,4 +316,4 @@
 - [ ] Add trend analysis (accessibility improvements over time)
 - [ ] Add industry benchmarking
 - [ ] Add compliance report for legal documentation
-- [ ] Add educational explanations for each violation (links to WCAG, assistive tech scenarios)
+- [x] Add educational explanations for each violation (links to WCAG, assistive tech scenarios)
