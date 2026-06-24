@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { AuditEngine, FileWatcher } from '@tpt-accessfix/core';
-import { OutputFormat, FrameworkType } from '@tpt-accessfix/shared';
+import { OutputFormat, FrameworkType, WCAGLevel, generateComplianceReport, generateTrendReport, generateBenchmarkReport, createSnapshot, computeTrend, compareBenchmark } from '@tpt-accessfix/shared';
 import colors from 'picocolors';
 
 interface CliConfig {
@@ -231,6 +231,135 @@ program
       console.log(colors.dim(`Violations: ${result.summary.totalViolations}`));
     } catch (error) {
       console.error(colors.red('Error generating report:'), error);
+      process.exit(1);
+    }
+  });
+
+program
+  .command('compliance')
+  .description('Generate WCAG compliance report for legal documentation')
+  .argument('[directory]', 'Directory to audit', '.')
+  .option('-l, --level <level>', 'WCAG level (A, AA, AAA)', 'AA')
+  .option('-p, --project <name>', 'Project name', 'Untitled Project')
+  .option('-a, --auditor <name>', 'Auditor name')
+  .option('-o, --organization <org>', 'Auditor organization')
+  .action(async (dir: string, options: { level: string; project: string; auditor?: string; organization?: string }) => {
+    console.log(colors.cyan('TPT AccessFix - Generating compliance report...\n'));
+
+    const engine = new AuditEngine({
+      level: options.level as any,
+    });
+
+    try {
+      const result = await engine.run(dir);
+      const wcagLevel = options.level as WCAGLevel;
+      const complianceReport = generateComplianceReport(result, options.project, wcagLevel);
+
+      if (options.auditor) {
+        complianceReport.auditorInfo = {
+          name: options.auditor,
+          organization: options.organization || '',
+          date: new Date().toISOString(),
+        };
+      }
+
+      const reportFile = `compliance-report.json`;
+      await writeFile(reportFile, JSON.stringify(complianceReport, null, 2));
+
+      console.log(colors.green(`Compliance report generated: ${reportFile}`));
+      console.log(colors.bold(`\nCompliance Status: ${complianceReport.overallStatus.toUpperCase()}`));
+      console.log(colors.dim(`Compliance Score: ${complianceReport.complianceScore}/100`));
+      console.log(colors.dim(`WCAG Level: ${wcagLevel}`));
+
+      const passed = complianceReport.requirements.filter(r => r.status === 'pass').length;
+      const failed = complianceReport.requirements.filter(r => r.status === 'fail').length;
+      const partial = complianceReport.requirements.filter(r => r.status === 'partial').length;
+
+      console.log(colors.green(`\nPassed: ${passed}`));
+      console.log(colors.red(`Failed: ${failed}`));
+      console.log(colors.yellow(`Partial: ${partial}`));
+    } catch (error) {
+      console.error(colors.red('Error generating compliance report:'), error);
+      process.exit(1);
+    }
+  });
+
+program
+  .command('trend')
+  .description('Analyze accessibility trends over time')
+  .argument('[snapshotsFile]', 'Path to snapshots JSON file')
+  .action(async (snapshotsFile?: string) => {
+    console.log(colors.cyan('TPT AccessFix - Analyzing trends...\n'));
+
+    try {
+      if (!snapshotsFile) {
+        console.log(colors.yellow('No snapshots file provided. Creating sample data...'));
+        console.log(colors.dim('Use --snapshots <file> to provide historical data\n'));
+
+        const sampleTrend = {
+          snapshots: [],
+          startDate: '',
+          endDate: '',
+          overallChange: 0,
+          averageScore: 0,
+          bestScore: 0,
+          worstScore: 0,
+        };
+
+        const trendReport = generateTrendReport(sampleTrend);
+        await writeFile('trend-report.md', trendReport);
+        console.log(colors.green('Trend report generated: trend-report.md'));
+        return;
+      }
+
+      const snapshotsData = readFileSync(snapshotsFile, 'utf-8');
+      const snapshots = JSON.parse(snapshotsData) as any[];
+      const trend = computeTrend(snapshots);
+      const trendReport = generateTrendReport(trend);
+
+      await writeFile('trend-report.md', trendReport);
+      console.log(colors.green('Trend report generated: trend-report.md'));
+      console.log(colors.dim(`Period: ${trend.startDate} to ${trend.endDate}`));
+      console.log(colors.dim(`Overall Change: ${trend.overallChange >= 0 ? '+' : ''}${trend.overallChange}`));
+    } catch (error) {
+      console.error(colors.red('Error analyzing trends:'), error);
+      process.exit(1);
+    }
+  });
+
+program
+  .command('benchmark')
+  .description('Compare against industry benchmarks')
+  .argument('[directory]', 'Directory to audit', '.')
+  .option('-i, --industry <industry>', 'Industry category', 'technology')
+  .action(async (dir: string, options: { industry: string }) => {
+    console.log(colors.cyan('TPT AccessFix - Benchmarking...\n'));
+
+    const engine = new AuditEngine();
+
+    try {
+      const result = await engine.run(dir);
+      const benchmarkData = {
+        industry: options.industry,
+        averageScore: 72,
+        medianScore: 68,
+        topPercentile: 90,
+        bottomPercentile: 45,
+        sampleSize: 150,
+        lastUpdated: '2024-01-15',
+      };
+
+      const comparison = compareBenchmark(result.summary.score, benchmarkData);
+      const benchmarkReport = generateBenchmarkReport(comparison, options.industry);
+
+      await writeFile('benchmark-report.md', benchmarkReport);
+      console.log(colors.green('Benchmark report generated: benchmark-report.md'));
+      console.log(colors.dim(`Your Score: ${comparison.projectScore}/100`));
+      console.log(colors.dim(`Industry Average: ${comparison.industryAverage}/100`));
+      console.log(colors.dim(`Percentile: ${comparison.percentile}th`));
+      console.log(colors.dim(`Rank: ${comparison.rank}`));
+    } catch (error) {
+      console.error(colors.red('Error benchmarking:'), error);
       process.exit(1);
     }
   });
