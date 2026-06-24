@@ -1,0 +1,113 @@
+{
+  "name": "tpt-accessfix-vscode",
+  "displayName": "TPT AccessFix",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TPT AccessFix - Accessibility audit and remediation for VS Code",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tpt-accessfix.runAudit",
+        "title": "TPT AccessFix: Run Accessibility Audit"
+      },
+      {
+        "command": "tpt-accessfix.applyFix",
+        "title": "TPT AccessFix: Apply Auto-Fix"
+      },
+      {
+        "command": "tpt-accessfix.openReport",
+        "title": "TPT AccessFix: Open Report"
+      },
+      {
+        "command": "tpt-accessfix.showWebview",
+        "title": "TPT AccessFix: Show Report in Webview"
+      },
+      {
+        "command": "tpt-accessfix.fixViolation",
+        "title": "TPT AccessFix: Fix This Violation"
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "tpt-accessfix-violations",
+          "name": "Accessibility Violations",
+          "icon": "$(warning)"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "tpt-accessfix.runAudit",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a"
+      }
+    ],
+    "configuration": {
+      "title": "TPT AccessFix",
+      "properties": {
+        "tpt-accessfix.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable TPT AccessFix"
+        },
+        "tpt-accessfix.level": {
+          "type": "string",
+          "enum": [
+            "A",
+            "AA",
+            "AAA"
+          ],
+          "default": "AA",
+          "description": "WCAG conformance level"
+        },
+        "tpt-accessfix.framework": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "react",
+            "vue",
+            "angular",
+            "svelte",
+            "vanilla"
+          ],
+          "default": "auto",
+          "description": "Framework to use"
+        },
+        "tpt-accessfix.autoFixOnSave": {
+          "type": "boolean",
+          "default": false,
+          "description": "Apply auto-fixes on save"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsc && vsce package",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist *.vsix"
+  },
+  "dependencies": {
+    "@tpt-accessfix/core": "workspace:*",
+    "@tpt-accessfix/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.11.0",
+    "vsce": "^2.15.0"
+  }
+}
+

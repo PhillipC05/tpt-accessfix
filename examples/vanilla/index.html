@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>TPT AccessFix Vanilla Example</title>
+  <style>
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      z-index: 999;
+      padding: 1em;
+      background: #000;
+      color: #fff;
+    }
+    .skip-link:focus {
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .button { padding: 10px 20px; cursor: pointer; }
+    .modal { padding: 20px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+  <!-- ❌ Issue: Missing skip navigation link -->
+  <!-- ❌ Issue: Missing lang attribute -->
+
+  <header>
+    <h1>TPT AccessFix Vanilla Example</h1>
+    <nav>
+      <a href="#main">Skip to content</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Images</h2>
+
+      {/* ❌ Issue: Image without alt text */}
+      <img src="photo.jpg">
+
+      {/* ✅ Fixed: Image with alt text */}
+      <img src="chart.png" alt="Sales chart showing 20% growth">
+    </section>
+
+    <section>
+      <h2>Forms</h2>
+
+      {/* ❌ Issue: Input without label */}
+      <input type="text" name="username">
+
+      {/* ✅ Fixed: Input with label */}
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email">
+    </section>
+
+    <section>
+      <h2>Interactive Elements</h2>
+
+      {/* ❌ Issue: Click handler without keyboard support */}
+      <div onclick="handleClick()">Click me</div>
+
+      <!-- ✅ Fixed: Button with keyboard support -->
+      <button class="button" onclick="handleClick()">Accessible Button</button>
+    </section>
+
+    <section>
+      <h2>Color Contrast</h2>
+
+      {/* ❌ Issue: Low contrast text */}
+      <p style="color: #999; background: #fff;">Low contrast text</p>
+
+      {/* ✅ Fixed: High contrast text */}
+      <p style="color: #333; background: #fff;">High contrast text</p>
+    </section>
+
+    <section>
+      <h2>Headings</h2>
+
+      {/* ❌ Issue: Skipped heading level */}
+      <h1>Page Title</h1>
+      <h3>Skipped h2</h3>
+
+      {/* ✅ Fixed: Proper hierarchy */}
+      <h1>Page Title</h1>
+      <h2>Section</h2>
+      <h3>Subsection</h3>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 TPT AccessFix</p>
+  </footer>
+
+  <script>
+    function handleClick() {
+      console.log('Button clicked');
+    }
+  </script>
+</body>
+</html>

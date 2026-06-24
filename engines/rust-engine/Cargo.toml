@@ -1,0 +1,29 @@
+[package]
+name = "tpt-accessfix-rust"
+version = "0.1.0"
+edition = "2021"
+description = "TPT AccessFix Rust performance engine - fast AST parsing and rule execution"
+
+[lib]
+name = "tpt_accessfix_rust"
+path = "src/lib.rs"
+
+[[bin]]
+name = "tpt-accessfix-engine"
+path = "src/main.rs"
+
+[[bench]]
+name = "audit_benchmark"
+harness = false
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+regex = "1.10"
+rayon = "1.8"
+walkdir = "2.4"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+tempfile = "3.10"
+walkdir = "2.5"

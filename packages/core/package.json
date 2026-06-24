@@ -1,0 +1,45 @@
+{
+  "name": "@tpt-accessfix/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TPT AccessFix core engine - accessibility rule engine, AST analysis, and remediation codemods",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "@tpt-accessfix/shared": "workspace:*",
+    "playwright": "^1.41.0",
+    "@babel/parser": "^7.23.0",
+    "@babel/traverse": "^7.23.0",
+    "@babel/generator": "^7.23.0",
+    "@babel/types": "^7.23.0",
+    "recast": "^0.23.0",
+    "globby": "^14.0.0",
+    "picocolors": "^1.0.0",
+    "chokidar": "^3.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "vitest": "^1.2.0",
+    "@types/node": "^20.11.0",
+    "@types/babel__traverse": "^7.20.0",
+    "@types/babel__generator": "^7.6.0"
+  }
+}
+

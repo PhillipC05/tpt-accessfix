@@ -1,0 +1,20 @@
+{
+  "name": "@tpt-accessfix/vim-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TPT AccessFix Vim/Neovim plugin - accessibility audits in Vim",
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/node": "^20.11.0"
+  }
+}
+

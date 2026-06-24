@@ -1,0 +1,14 @@
+{
+  "name": "@tpt-accessfix/examples",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TPT AccessFix usage examples",
+  "scripts": {
+    "audit": "tpt-accessfix audit .",
+    "fix": "tpt-accessfix fix . --dry-run"
+  },
+  "dependencies": {
+    "tpt-accessfix": "workspace:*",
+    "@tpt-accessfix/component-library": "workspace:*"
+  }
+}

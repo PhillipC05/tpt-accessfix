@@ -1,0 +1,20 @@
+{
+  "name": "@tpt-accessfix/figma-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TPT AccessFix Figma plugin - catch accessibility issues at design stage",
+  "license": "Apache-2.0",
+  "main": "dist/code.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@figma/plugin-typings": "^1.77.0"
+  }
+}
+

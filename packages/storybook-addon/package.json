@@ -1,0 +1,27 @@
+{
+  "name": "@tpt-accessfix/storybook-addon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TPT AccessFix Storybook addon - component-level a11y testing",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "@tpt-accessfix/core": "workspace:*",
+    "@tpt-accessfix/shared": "workspace:*",
+    "@storybook/api": "^7.6.0",
+    "@storybook/components": "^7.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.0",
+    "@types/react": "^18.2.0"
+  }
+}
+

@@ -1,0 +1,19 @@
+{
+  "name": "@tpt-accessfix/intellij-plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TPT AccessFix IntelliJ IDEA plugin - accessibility audits in JetBrains IDEs",
+  "license": "Apache-2.0",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "typescript": "^5.3.0"
+  }
+}
+

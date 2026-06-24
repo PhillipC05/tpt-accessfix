@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Fixture - Accessibility Violations</title>
+</head>
+<body>
+    <h1>Test Page with Accessibility Violations</h1>
+    
+    <!-- Violation 1: Image without alt text -->
+    <img src="photo.jpg">
+    
+    <!-- Violation 2: Image with empty alt (decorative) -->
+    <img src="decorative.png" alt="">
+    
+    <!-- Violation 3: Input without label -->
+    <input type="text" name="username">
+    
+    <!-- Violation 4: Button without accessible name -->
+    <button></button>
+    
+    <!-- Violation 5: Link without href -->
+    <a>Click here</a>
+    
+    <!-- Violation 6: Missing heading hierarchy -->
+    <h1>Page Title</h1>
+    <h3>Skipped h2</h3>
+    
+    <!-- Violation 7: Low contrast text -->
+    <p style="color: #999; background: white;">Low contrast text</p>
+    
+    <!-- Violation 8: Missing lang attribute on html -->
+    <!-- (Already fixed in this file) -->
+    
+    <!-- Violation 9: Auto-playing audio -->
+    <audio src="music.mp3" autoplay></audio>
+    
+    <!-- Violation 10: Missing skip navigation -->
+    <!-- (No skip link present) -->
+    
+    <!-- Violation 11: Empty table header -->
+    <table>
+        <thead>
+            <tr>
+                <th></th>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>John Doe</td>
+            </tr>
+        </tbody>
+    </table>
+    
+    <!-- Violation 12: Missing form labels -->
+    <form>
+        <input type="email">
+        <select>
+            <option>Option 1</option>
+        </select>
+        <textarea></textarea>
+    </form>
+</body>
+</html>
