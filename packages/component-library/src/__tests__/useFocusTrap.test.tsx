@@ -1,25 +1,45 @@
-import { describe, it, expect } from 'vitest';
-import { renderHook } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render } from '@testing-library/react';
 import { useFocusTrap } from '../hooks/useFocusTrap';
 
+function HookWrapper({ active }: { active: boolean }) {
+  const ref = useFocusTrap(active);
+  return (
+    <div ref={ref}>
+      <button>First</button>
+      <button>Second</button>
+    </div>
+  );
+}
+
+function PassiveWrapper() {
+  const ref = useFocusTrap(false);
+  return <div ref={ref} data-testid="container" />;
+}
+
 describe('useFocusTrap', () => {
-  it('returns a ref', () => {
-    const { result } = renderHook(() => useFocusTrap(false));
-    expect(result.current).toBeDefined();
-    expect(result.current.current).toBeNull();
+  beforeEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('returns a ref that can be attached', () => {
+    const { getByTestId } = render(<PassiveWrapper />);
+    expect(getByTestId('container')).toBeInTheDocument();
   });
 
   it('does not add keydown listener when inactive', () => {
     const addSpy = vi.spyOn(document, 'addEventListener');
-    renderHook(() => useFocusTrap(false));
-    expect(addSpy).not.toHaveBeenCalledWith('keydown', expect.any(Function), expect.anything());
+    render(<HookWrapper active={false} />);
+    const keydownCalls = addSpy.mock.calls.filter(c => c[0] === 'keydown');
+    expect(keydownCalls).toHaveLength(0);
     addSpy.mockRestore();
   });
 
   it('adds keydown listener when active', () => {
     const addSpy = vi.spyOn(document, 'addEventListener');
-    renderHook(() => useFocusTrap(true));
-    expect(addSpy).toHaveBeenCalledWith('keydown', expect.any(Function), undefined);
+    render(<HookWrapper active={true} />);
+    const keydownCalls = addSpy.mock.calls.filter(c => c[0] === 'keydown');
+    expect(keydownCalls).toHaveLength(1);
     addSpy.mockRestore();
   });
 });

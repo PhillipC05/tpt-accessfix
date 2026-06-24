@@ -6,13 +6,13 @@ export default defineConfig({
   test: {
     environment: 'jsdom',
     globals: true,
-    setupFiles: [],
+    setupFiles: ['./src/__tests__/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
       reporter: ['text', 'lcov', 'json-summary'],
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/**/__tests__/**', 'src/**/*.test.*', 'src/types.ts', 'src/styles.css'],
+      exclude: ['src/**/__tests__/**', 'src/**/*.test.*', 'src/types.ts', 'src/styles.css', 'src/**/*.stories.*'],
     },
   },
 });

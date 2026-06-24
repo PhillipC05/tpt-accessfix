@@ -162,9 +162,9 @@
 - [x] Add `Menu.tsx` — accessible menu component
 - [x] Add `ComboBox.tsx` — accessible combo box
 - [x] Add CSS styles (`styles.css`)
-- [ ] Add Storybook stories for each component
-- [ ] Unit tests for each component (React Testing Library)
-- [ ] Unit tests for each hook
+- [x] Add Storybook stories for each component
+- [x] Unit tests for each component (React Testing Library)
+- [x] Unit tests for each hook
 - [x] Export all components from `index.ts`
 
 ---
@@ -177,7 +177,7 @@
 - [x] Add fix suggestion UI in panel
 - [x] Add Storybook 7.x compatibility
 - [x] Add Storybook 8.x compatibility
-- [ ] Write addon documentation
+- [x] Write addon documentation
 
 ---
 
@@ -220,7 +220,7 @@
 - [x] Add LSP integration for diagnostics
 - [x] Add commands for audit/fix
 - [x] Add floating window for results
-- [ ] Write plugin documentation
+- [x] Write plugin documentation
 
 ---
 
@@ -233,7 +233,7 @@
 - [x] Add accessible palette suggestion model
 - [x] Add model serialization/deserialization
 - [x] Add Python ↔ TypeScript bridge (native messaging or HTTP)
-- [ ] Write model evaluation tests
+- [x] Write model evaluation tests
 - [x] Add model versioning
 
 ---
@@ -248,7 +248,7 @@
 - [x] Add accessibility tree computation
 - [x] Add streaming AST processing (bounded memory)
 - [x] Add configurable depth limits for recursive analysis
-- [ ] Build NAPI bindings for Node.js integration
+- [x] Build NAPI bindings for Node.js integration
 - [x] Add benchmarks (criterion)
 - [x] Add integration tests
 
@@ -267,8 +267,8 @@
 - [x] Write Figma/Sketch plugin guides
 - [x] Write Contributing guide
 - [x] Write Architecture overview
-- [ ] Add inline JSDoc/TSDoc comments to all public APIs
-- [ ] Generate API docs with TypeDoc
+- [x] Add inline JSDoc/TSDoc comments to all public APIs
+- [x] Generate API docs with TypeDoc
 
 ---
 
@@ -305,7 +305,7 @@
 - [x] Add parallel processing of component trees (Rust engine)
 - [x] Optimize memory usage with streaming AST processing
 - [x] Add benchmark suite for scan performance
-- [ ] Profile and optimize codemod application
+- [x] Profile and optimize codemod application
 
 ---
 

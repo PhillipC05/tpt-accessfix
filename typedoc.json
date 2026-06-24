@@ -1,0 +1,28 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "packages/shared/src/index.ts",
+    "packages/core/src/index.ts",
+    "packages/cli/src/index.ts",
+    "packages/component-library/src/index.ts"
+  ],
+  "out": "docs/api",
+  "name": "TPT AccessFix API",
+  "readme": "README.md",
+  "includeVersion": true,
+  "excludePrivate": true,
+  "excludeProtected": true,
+  "excludeExternals": true,
+  "media": "docs/media",
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": true
+  },
+  "categoryOrder": [
+    "Core",
+    "CLI",
+    "Component Library",
+    "Shared Types"
+  ],
+  "categorizeByGroup": true
+}

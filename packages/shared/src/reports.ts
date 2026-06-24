@@ -1,5 +1,5 @@
-import type { AuditResult, AuditSummary } from './types.js';
-import { OutputFormat } from './enums.js';
+import type { AuditResult, AuditSummary, ScoreSnapshot, TrendData, IndustryBenchmark, BenchmarkComparison, ComplianceReport, ComplianceRequirement } from './types.js';
+import { OutputFormat, WCAGLevel } from './enums.js';
 
 export class ReportGenerator {
   generate(result: AuditResult, format: OutputFormat): string {
@@ -253,4 +253,377 @@ function computeScore(violations: { severity: string; impact: number }[]): numbe
   const rawScore = 100 - (totalImpact / maxPossibleImpact) * 100;
 
   return Math.max(0, Math.round(rawScore));
+}
+
+export function createSnapshot(result: AuditResult): ScoreSnapshot {
+  return {
+    timestamp: result.timestamp,
+    score: result.summary.score,
+    violations: result.summary.totalViolations,
+    critical: result.summary.critical,
+    serious: result.summary.serious,
+    moderate: result.summary.moderate,
+    minor: result.summary.minor,
+    framework: result.metadata.framework,
+    fileCount: result.metadata.fileCount,
+  };
+}
+
+export function computeTrend(snapshots: ScoreSnapshot[]): TrendData {
+  if (snapshots.length === 0) {
+    return {
+      snapshots: [],
+      startDate: '',
+      endDate: '',
+      overallChange: 0,
+      averageScore: 0,
+      bestScore: 0,
+      worstScore: 0,
+    };
+  }
+
+  const sorted = [...snapshots].sort(
+    (a, b) => new Date(a.timestamp).getTime() - new Date(b.timestamp).getTime()
+  );
+
+  const scores = sorted.map((s) => s.score);
+  const overallChange = scores.length > 1 ? scores[scores.length - 1] - scores[0] : 0;
+
+  return {
+    snapshots: sorted,
+    startDate: sorted[0].timestamp,
+    endDate: sorted[sorted.length - 1].timestamp,
+    overallChange,
+    averageScore: Math.round(scores.reduce((a, b) => a + b, 0) / scores.length),
+    bestScore: Math.max(...scores),
+    worstScore: Math.min(...scores),
+  };
+}
+
+export function compareBenchmark(
+  projectScore: number,
+  benchmark: IndustryBenchmark
+): BenchmarkComparison {
+  const percentile = calculatePercentile(projectScore, benchmark);
+  const rank = determineRank(projectScore, benchmark);
+
+  return {
+    projectScore,
+    industryAverage: benchmark.averageScore,
+    percentile,
+    rank,
+    gapToTop: Math.max(0, benchmark.topPercentile - projectScore),
+    gapToAverage: benchmark.averageScore - projectScore,
+  };
+}
+
+function calculatePercentile(score: number, benchmark: IndustryBenchmark): number {
+  if (score >= benchmark.topPercentile) return 100;
+  if (score <= benchmark.bottomPercentile) return 0;
+
+  const range = benchmark.topPercentile - benchmark.bottomPercentile;
+  const position = score - benchmark.bottomPercentile;
+  return Math.round((position / range) * 100);
+}
+
+function determineRank(
+  score: number,
+  benchmark: IndustryBenchmark
+): 'top' | 'above-average' | 'average' | 'below-average' | 'bottom' {
+  if (score >= benchmark.topPercentile) return 'top';
+  if (score >= benchmark.averageScore) return 'above-average';
+  if (score >= benchmark.averageScore - 10) return 'average';
+  if (score >= benchmark.bottomPercentile) return 'below-average';
+  return 'bottom';
+}
+
+const WCAG_REQUIREMENTS: Record<WCAGLevel, ComplianceRequirement[]> = {
+  [WCAGLevel.A]: [
+    {
+      criterion: '1.1.1',
+      description: 'Non-text Content',
+      level: WCAGLevel.A,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Add alt text to all images', 'Use aria-label for icons'],
+    },
+    {
+      criterion: '1.3.1',
+      description: 'Info and Relationships',
+      level: WCAGLevel.A,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Use semantic HTML elements', 'Add ARIA landmarks'],
+    },
+    {
+      criterion: '2.1.1',
+      description: 'Keyboard',
+      level: WCAGLevel.A,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Ensure all interactive elements are keyboard accessible'],
+    },
+    {
+      criterion: '2.4.1',
+      description: 'Bypass Blocks',
+      level: WCAGLevel.A,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Add skip navigation link'],
+    },
+    {
+      criterion: '2.4.2',
+      description: 'Page Titled',
+      level: WCAGLevel.A,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Add descriptive page title'],
+    },
+    {
+      criterion: '3.1.1',
+      description: 'Language of Page',
+      level: WCAGLevel.A,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Add lang attribute to html element'],
+    },
+    {
+      criterion: '4.1.2',
+      description: 'Name, Role, Value',
+      level: WCAGLevel.A,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Add ARIA roles to custom elements'],
+    },
+  ],
+  [WCAGLevel.AA]: [
+    {
+      criterion: '1.4.3',
+      description: 'Contrast (Minimum)',
+      level: WCAGLevel.AA,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Ensure 4.5:1 contrast ratio for normal text'],
+    },
+    {
+      criterion: '1.4.11',
+      description: 'Non-text Contrast',
+      level: WCAGLevel.AA,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Ensure 3:1 contrast for UI components'],
+    },
+    {
+      criterion: '2.4.7',
+      description: 'Focus Visible',
+      level: WCAGLevel.AA,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Add visible focus indicators'],
+    },
+    {
+      criterion: '2.5.8',
+      description: 'Target Size',
+      level: WCAGLevel.AA,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Ensure interactive targets are at least 24x24 CSS pixels'],
+    },
+  ],
+  [WCAGLevel.AAA]: [
+    {
+      criterion: '1.4.6',
+      description: 'Contrast (Enhanced)',
+      level: WCAGLevel.AAA,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Ensure 7:1 contrast ratio for normal text'],
+    },
+    {
+      criterion: '1.4.12',
+      description: 'Text Spacing',
+      level: WCAGLevel.AAA,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Support text spacing adjustments'],
+    },
+    {
+      criterion: '2.4.13',
+      description: 'Focus Appearance',
+      level: WCAGLevel.AAA,
+      status: 'fail',
+      evidence: '',
+      recommendations: ['Ensure focus indicators are prominent'],
+    },
+  ],
+};
+
+export function generateComplianceReport(
+  result: AuditResult,
+  projectName: string,
+  wcagLevel: WCAGLevel
+): ComplianceReport {
+  const requirements = WCAG_REQUIREMENTS[wcagLevel].map((req) => ({
+    ...req,
+    status: evaluateRequirementStatus(req.criterion, result),
+    evidence: generateEvidence(req.criterion, result),
+  }));
+
+  const passedCount = requirements.filter((r) => r.status === 'pass').length;
+  const complianceScore = Math.round((passedCount / requirements.length) * 100);
+  const overallStatus =
+    complianceScore >= 100
+      ? 'compliant'
+      : complianceScore >= 70
+        ? 'partially-compliant'
+        : 'non-compliant';
+
+  return {
+    projectName,
+    generatedAt: new Date().toISOString(),
+    framework: result.metadata.framework,
+    wcagLevel,
+    overallStatus,
+    complianceScore,
+    summary: result.summary,
+    violations: result.violations,
+    requirements,
+    legalDisclaimer:
+      'This report is generated by automated accessibility testing tools. While comprehensive, automated testing cannot catch all accessibility issues. Manual testing with assistive technologies is recommended for complete WCAG compliance verification.',
+  };
+}
+
+function evaluateRequirementStatus(
+  criterion: string,
+  result: AuditResult
+): 'pass' | 'fail' | 'partial' | 'not-applicable' {
+  const relatedViolations = result.violations.filter(
+    (v) => v.wcagCriteria.includes(criterion)
+  );
+
+  if (relatedViolations.length === 0) return 'pass';
+
+  const hasCritical = relatedViolations.some((v) => v.severity === 'critical');
+  if (hasCritical) return 'fail';
+
+  const hasSerious = relatedViolations.some((v) => v.severity === 'serious');
+  if (hasSerious) return 'partial';
+
+  return 'fail';
+}
+
+function generateEvidence(criterion: string, result: AuditResult): string {
+  const relatedViolations = result.violations.filter(
+    (v) => v.wcagCriteria.includes(criterion)
+  );
+
+  if (relatedViolations.length === 0) {
+    return `No violations found for WCAG ${criterion}`;
+  }
+
+  return relatedViolations
+    .map(
+      (v) =>
+        `${v.severity.toUpperCase()}: ${v.description} at ${v.source.file}:${v.source.line}`
+    )
+    .join('\n');
+}
+
+export function generateTrendReport(trend: TrendData): string {
+  const changeDirection = trend.overallChange >= 0 ? 'improved' : 'declined';
+  const changeSymbol = trend.overallChange >= 0 ? '+' : '';
+
+  return `# Accessibility Trend Analysis
+
+## Overview
+- **Period:** ${trend.startDate} to ${trend.endDate}
+- **Overall Change:** ${changeSymbol}${trend.overallChange} points (${changeDirection})
+- **Average Score:** ${trend.averageScore}/100
+- **Best Score:** ${trend.bestScore}/100
+- **Worst Score:** ${trend.worstScore}/100
+
+## Score History
+
+| Date | Score | Violations | Trend |
+|------|-------|------------|-------|
+${trend.snapshots
+  .map(
+    (s) =>
+      `| ${s.timestamp} | ${s.score}/100 | ${s.violations} | ${s.score >= trend.averageScore ? '▲' : '▼'} |`
+  )
+  .join('\n')}
+
+## Recommendations
+
+${generateTrendRecommendations(trend)}
+`;
+}
+
+function generateTrendRecommendations(trend: TrendData): string {
+  const recommendations: string[] = [];
+
+  if (trend.overallChange < -10) {
+    recommendations.push('- **Critical:** Accessibility score has declined significantly. Immediate review recommended.');
+  } else if (trend.overallChange < 0) {
+    recommendations.push('- **Warning:** Score is trending downward. Monitor and address regressions.');
+  } else if (trend.overallChange > 10) {
+    recommendations.push('- **Excellent:** Significant improvement in accessibility score. Keep up the good work!');
+  } else {
+    recommendations.push('- **Info:** Score is relatively stable. Continue monitoring for improvements.');
+  }
+
+  if (trend.worstScore < 60) {
+    recommendations.push('- **Alert:** At least one scan scored below 60. Review critical issues.');
+  }
+
+  return recommendations.join('\n');
+}
+
+export function generateBenchmarkReport(comparison: BenchmarkComparison, industry: string): string {
+  const rankDescription: Record<string, string> = {
+    top: 'Top tier - exceeding industry standards',
+    'above-average': 'Above average - performing well',
+    average: 'Average - meeting industry standards',
+    'below-average': 'Below average - needs improvement',
+    bottom: 'Bottom tier - significant issues',
+  };
+
+  return `# Industry Benchmark Comparison
+
+## Project Performance
+- **Your Score:** ${comparison.projectScore}/100
+- **Industry Average (${industry}):** ${comparison.industryAverage}/100
+- **Your Percentile:** ${comparison.percentile}th percentile
+- **Ranking:** ${rankDescription[comparison.rank]}
+
+## Gap Analysis
+- **Gap to Industry Average:** ${comparison.gapToAverage > 0 ? `+${comparison.gapToAverage}` : comparison.gapToAverage} points
+- **Gap to Top Performers:** ${comparison.gapToTop} points
+
+## Recommendations
+
+${generateBenchmarkRecommendations(comparison)}
+`;
+}
+
+function generateBenchmarkRecommendations(comparison: BenchmarkComparison): string {
+  const recommendations: string[] = [];
+
+  if (comparison.rank === 'top') {
+    recommendations.push('- **Maintain Excellence:** Your project is a leader in accessibility. Continue best practices.');
+  } else if (comparison.rank === 'above-average') {
+    recommendations.push('- **Strong Performance:** You are above industry average. Focus on reaching top tier.');
+  } else if (comparison.rank === 'average') {
+    recommendations.push('- **Room for Improvement:** You are at industry average. Implement best practices to exceed it.');
+  } else if (comparison.rank === 'below-average') {
+    recommendations.push('- **Needs Attention:** Your score is below average. Prioritize accessibility improvements.');
+  } else {
+    recommendations.push('- **Urgent Action Required:** Your score is significantly below industry standards. Immediate remediation needed.');
+  }
+
+  if (comparison.gapToAverage > 10) {
+    recommendations.push('- **Priority:** Address the gap to industry average by focusing on high-impact violations.');
+  }
+
+  return recommendations.join('\n');
 }

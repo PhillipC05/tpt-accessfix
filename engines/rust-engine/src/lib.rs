@@ -2,6 +2,9 @@ use rayon::prelude::*;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 
+#[cfg(feature = "napi")]
+mod napi;
+
 #[derive(Debug, Serialize, Deserialize)]
 pub struct Violation {
     pub rule_id: String,

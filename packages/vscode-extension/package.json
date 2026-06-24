@@ -97,6 +97,7 @@
     "build": "tsc && vsce package",
     "dev": "tsc --watch",
     "lint": "tsc --noEmit",
+    "test": "node ./dist/__tests__/runTest.js",
     "clean": "rm -rf dist *.vsix"
   },
   "dependencies": {
@@ -107,7 +108,8 @@
     "typescript": "^5.3.0",
     "@types/vscode": "^1.85.0",
     "@types/node": "^20.11.0",
-    "vsce": "^2.15.0"
+    "vsce": "^2.15.0",
+    "@vscode/test-electron": "^2.3.8"
   }
 }
 

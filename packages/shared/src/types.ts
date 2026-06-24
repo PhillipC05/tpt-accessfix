@@ -163,3 +163,78 @@ export interface ComponentAnalysis {
     end: number;
   };
 }
+
+export interface ScoreSnapshot {
+  timestamp: string;
+  score: number;
+  violations: number;
+  critical: number;
+  serious: number;
+  moderate: number;
+  minor: number;
+  framework: FrameworkType;
+  fileCount: number;
+}
+
+export interface TrendData {
+  snapshots: ScoreSnapshot[];
+  startDate: string;
+  endDate: string;
+  overallChange: number;
+  averageScore: number;
+  bestScore: number;
+  worstScore: number;
+}
+
+export interface IndustryBenchmark {
+  industry: string;
+  averageScore: number;
+  medianScore: number;
+  topPercentile: number;
+  bottomPercentile: number;
+  sampleSize: number;
+  lastUpdated: string;
+}
+
+export interface BenchmarkComparison {
+  projectScore: number;
+  industryAverage: number;
+  percentile: number;
+  rank: 'top' | 'above-average' | 'average' | 'below-average' | 'bottom';
+  gapToTop: number;
+  gapToAverage: number;
+}
+
+export interface ComplianceReport {
+  projectName: string;
+  generatedAt: string;
+  framework: FrameworkType;
+  wcagLevel: WCAGLevel;
+  overallStatus: 'compliant' | 'partially-compliant' | 'non-compliant';
+  complianceScore: number;
+  summary: AuditSummary;
+  violations: AccessibilityViolation[];
+  requirements: ComplianceRequirement[];
+  legalDisclaimer: string;
+  auditorInfo?: {
+    name: string;
+    organization: string;
+    date: string;
+  };
+}
+
+export interface ComplianceRequirement {
+  criterion: string;
+  description: string;
+  level: WCAGLevel;
+  status: 'pass' | 'fail' | 'partial' | 'not-applicable';
+  evidence: string;
+  recommendations: string[];
+}
+
+export interface ComplianceHistory {
+  project: string;
+  reports: ComplianceReport[];
+  trend: TrendData;
+  benchmark: BenchmarkComparison;
+}

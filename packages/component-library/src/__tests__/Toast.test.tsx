@@ -1,15 +1,22 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { Toast, ToastContainer } from '../Toast';
 
 describe('Toast', () => {
   const defaultProps = {
-    id: 'toast-1',
+    id: '1',
     message: 'Test notification',
     onClose: vi.fn(),
   };
 
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.clearAllMocks();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
 
   it('renders message', () => {
     render(<Toast {...defaultProps} />);
@@ -24,7 +31,10 @@ describe('Toast', () => {
   it('calls onClose when dismiss button is clicked', () => {
     render(<Toast {...defaultProps} />);
     fireEvent.click(screen.getByLabelText('Dismiss notification'));
-    expect(defaultProps.onClose).toHaveBeenCalledWith('toast-1');
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(defaultProps.onClose).toHaveBeenCalledWith('1');
   });
 
   it('renders info icon by default', () => {
@@ -44,11 +54,30 @@ describe('Toast', () => {
 
   it('renders error icon', () => {
     render(<Toast {...defaultProps} type="error" />);
-    expect(screen.getByText('✕')).toBeInTheDocument();
+    expect(screen.getAllByText('✕').length).toBeGreaterThanOrEqual(1);
+  });
+
+  it('auto-closes after duration', () => {
+    render(<Toast {...defaultProps} duration={2000} />);
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    act(() => {
+      vi.advanceTimersByTime(300);
+    });
+    expect(defaultProps.onClose).toHaveBeenCalledWith('1');
   });
 });
 
 describe('ToastContainer', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('renders multiple toasts', () => {
     const toasts = [
       { id: '1', message: 'First' },

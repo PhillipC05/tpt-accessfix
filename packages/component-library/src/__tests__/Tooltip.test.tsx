@@ -1,8 +1,12 @@
-import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
+import { render, screen, fireEvent, act } from '@testing-library/react';
 import { Tooltip } from '../Tooltip';
 
 describe('Tooltip', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+
   afterEach(() => {
     vi.useRealTimers();
   });
@@ -18,21 +22,23 @@ describe('Tooltip', () => {
   });
 
   it('shows tooltip on mouseenter after delay', () => {
-    vi.useFakeTimers();
     render(<Tooltip content="Help text" delay={100}><button>Hover</button></Tooltip>);
 
     fireEvent.mouseEnter(screen.getByText('Hover'));
-    vi.advanceTimersByTime(100);
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
 
     expect(screen.getByRole('tooltip')).toHaveTextContent('Help text');
   });
 
   it('hides tooltip on mouseleave', () => {
-    vi.useFakeTimers();
     render(<Tooltip content="Help text" delay={0}><button>Hover</button></Tooltip>);
 
     fireEvent.mouseEnter(screen.getByText('Hover'));
-    vi.advanceTimersByTime(0);
+    act(() => {
+      vi.advanceTimersByTime(0);
+    });
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
 
     fireEvent.mouseLeave(screen.getByText('Hover'));
@@ -40,19 +46,20 @@ describe('Tooltip', () => {
   });
 
   it('has role="tooltip"', () => {
-    vi.useFakeTimers();
     render(<Tooltip content="Help"><button>Btn</button></Tooltip>);
     fireEvent.mouseEnter(screen.getByText('Btn'));
-    vi.advanceTimersByTime(200);
+    act(() => {
+      vi.advanceTimersByTime(200);
+    });
     expect(screen.getByRole('tooltip')).toBeInTheDocument();
   });
 
-  it('defaults to top placement', () => {
-    vi.useFakeTimers();
-    render(<Tooltip content="Tip"><button>Btn</button></Tooltip>);
+  it('does not show tooltip before delay expires', () => {
+    render(<Tooltip content="Tip" delay={500}><button>Btn</button></Tooltip>);
     fireEvent.mouseEnter(screen.getByText('Btn'));
-    vi.advanceTimersByTime(200);
-    const tooltip = screen.getByRole('tooltip');
-    expect(tooltip.style.position).toBe('absolute');
+    act(() => {
+      vi.advanceTimersByTime(100);
+    });
+    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 });

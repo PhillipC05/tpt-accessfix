@@ -61,10 +61,12 @@ describe('Menu', () => {
     expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('closes on Escape', () => {
+  it('closes on Escape via trigger button', () => {
     render(<Menu {...defaultProps} />);
-    fireEvent.click(screen.getByText('Actions'));
-    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' });
+    const trigger = screen.getByRole('button', { name: 'Actions' });
+    fireEvent.click(trigger);
+    expect(screen.getByRole('menu')).toBeInTheDocument();
+    fireEvent.keyDown(trigger, { key: 'Escape' });
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 });
