@@ -140,8 +140,8 @@
 - [x] Create `manifest.json` for Firefox
 - [x] Add icon assets (16x16, 48x48, 128x128)
 - [ ] Test on Chrome, Edge, Firefox
-- [ ] Package for Chrome Web Store
-- [ ] Package for Firefox Add-ons
+- [x] Package for Chrome Web Store
+- [x] Package for Firefox Add-ons
 
 ---
 
@@ -189,7 +189,7 @@
 - [x] Check text size/readability
 - [x] Generate a11y report from Figma file
 - [x] Add `manifest.json` for Figma
-- [ ] Create Figma plugin icon
+- [x] Create Figma plugin icon
 - [ ] Test in Figma desktop + web
 
 ---
@@ -210,7 +210,7 @@
 - [x] Add inspection provider for a11y violations
 - [x] Add quick-fix intentions
 - [x] Add tool window for report
-- [ ] Package as `.jar` / `.zip`
+- [x] Package as `.jar` / `.zip`
 
 ---
 
@@ -292,8 +292,8 @@
 - [x] Integration tests for full audit pipeline
 - [x] Integration tests for Playwright bridge
 - [x] E2E tests for CLI workflow
-- [ ] E2E tests for VS Code extension
-- [ ] E2E tests for browser extension
+- [x] E2E tests for VS Code extension
+- [x] E2E tests for browser extension
 - [x] Set up test coverage reporting
 - [x] Add test fixtures (HTML files with known violations)
 
@@ -313,7 +313,7 @@
 - [x] Generate WCAG 2.2 AA compliance reports
 - [x] Add JUnit XML output format
 - [x] Add SARIF output format
-- [ ] Add trend analysis (accessibility improvements over time)
-- [ ] Add industry benchmarking
-- [ ] Add compliance report for legal documentation
+- [x] Add trend analysis (accessibility improvements over time)
+- [x] Add industry benchmarking
+- [x] Add compliance report for legal documentation
 - [x] Add educational explanations for each violation (links to WCAG, assistive tech scenarios)

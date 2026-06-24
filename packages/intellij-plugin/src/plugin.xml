@@ -1,0 +1,83 @@
+<idea-plugin>
+  <id>com.tpt-accessfix.intellij</id>
+  <name>TPT AccessFix</name>
+  <version>0.1.0</version>
+  <vendor email="support@tpt-accessfix.io" url="https://github.com/tpt-accessfix/tpt-accessfix">TPT AccessFix</vendor>
+
+  <description><![CDATA[
+    <p>WCAG accessibility audit and remediation for HTML, JSX/TSX, Vue, Angular, and Svelte files.</p>
+    <ul>
+      <li>Inline diagnostics for 16+ WCAG rules</li>
+      <li>Quick-fix intentions for high-confidence violations</li>
+      <li>Tool window showing a full violation report with score</li>
+      <li>Optional auto-fix on save</li>
+    </ul>
+  ]]></description>
+
+  <change-notes><![CDATA[
+    <ul>
+      <li>0.1.0 — Initial release: alt-text, form labels, heading hierarchy, language attribute rules</li>
+    </ul>
+  ]]></change-notes>
+
+  <idea-version since-build="232" until-build="243.*"/>
+
+  <depends>com.intellij.modules.platform</depends>
+  <depends>com.intellij.modules.lang</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <toolWindow
+      id="TPT AccessFix"
+      anchor="bottom"
+      factoryClass="com.tptaccessfix.TptAccessFixToolWindowFactory"
+      icon="/icons/tpt-accessfix.svg"
+    />
+    <localInspection
+      language="HTML"
+      displayName="Accessibility Issues (TPT AccessFix)"
+      groupName="Accessibility"
+      enabledByDefault="true"
+      level="WARNING"
+      implementationClass="com.tptaccessfix.TptAccessFixInspection"
+    />
+    <intentionAction>
+      <className>com.tptaccessfix.TptAccessFixIntention</className>
+      <category>Accessibility</category>
+    </intentionAction>
+    <applicationService
+      serviceInterface="com.tptaccessfix.TptAccessFixSettings"
+      serviceImplementation="com.tptaccessfix.TptAccessFixSettings"
+    />
+  </extensions>
+
+  <actions>
+    <action
+      id="TPTAccessFix.RunAudit"
+      class="com.tptaccessfix.RunAuditAction"
+      text="Run Accessibility Audit"
+      description="Scan the project for WCAG accessibility violations"
+      icon="/icons/tpt-accessfix.svg"
+    >
+      <add-to-group group-id="AnalyzeMenu" anchor="last"/>
+      <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt A"/>
+    </action>
+    <action
+      id="TPTAccessFix.ApplyFix"
+      class="com.tptaccessfix.ApplyFixAction"
+      text="Apply Accessibility Auto-Fix"
+      description="Apply high-confidence accessibility fixes to the current file"
+    >
+      <add-to-group group-id="AnalyzeMenu" anchor="last"/>
+      <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt F"/>
+    </action>
+    <action
+      id="TPTAccessFix.OpenReport"
+      class="com.tptaccessfix.OpenReportAction"
+      text="Open Accessibility Report"
+      description="Open the full accessibility audit report"
+    >
+      <add-to-group group-id="AnalyzeMenu" anchor="last"/>
+      <keyboard-shortcut keymap="$default" first-keystroke="ctrl alt R"/>
+    </action>
+  </actions>
+</idea-plugin>

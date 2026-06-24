@@ -85,12 +85,23 @@ FileScanner (Globby + Chokidar)
 - `PlaywrightBridge` — runtime DOM capture for issues invisible to static analysis (focus traps, keyboard nav)
 - `ParallelProcessor` — parallel file/rule execution
 
-**`tpt-accessfix` (CLI)** — Three subcommands:
+**`tpt-accessfix` (CLI)** — Subcommands:
 - `init [dir]` — generates `.tpt-accessfix.json` config
-- `audit [dir]` — runs scan, outputs report
+- `audit [dir]` — runs scan, outputs report; `--save-snapshot` appends a score snapshot to `.tpt-accessfix-snapshots.json` for trend tracking
 - `fix [dir]` — applies codemods (`--dry-run` available)
+- `watch [dir]` — real-time re-audit on file save
+- `report [dir]` — generates a formatted compliance report
+- `compliance [dir]` — full WCAG compliance report for legal documentation (`--project`, `--auditor`, `--level`)
+- `trend [dir]` — analyses score snapshots over time; defaults to `.tpt-accessfix-snapshots.json`
+- `benchmark [dir]` — compares score against 10 industry presets (`--industry`, `--list-industries`)
 
-**`tpt-accessfix-vscode`** — VS Code extension with an "Accessibility Violations" tree view, quick-fix code actions, and a webview report panel. Keybinding: `Ctrl+Alt+A`.
+**`tpt-accessfix-vscode`** — VS Code extension with an "Accessibility Violations" tree view, quick-fix code actions, and a webview report panel. Keybinding: `Ctrl+Alt+A`. E2E tests use `@vscode/test-electron` (`src/__tests__/extension.test.ts`).
+
+**`@tpt-accessfix/browser-extension`** — Chrome (Manifest V3) and Firefox (Manifest V2) extensions. Build: `pnpm build:chrome` / `pnpm build:firefox`. Package for stores: `pnpm package:chrome` → `tpt-accessfix-chrome.zip`, `pnpm package:firefox` → `tpt-accessfix-firefox.xpi`.
+
+**`@tpt-accessfix/intellij-plugin`** — IntelliJ IDEA plugin (TypeScript, delegates to core). Package: `pnpm package` → `tpt-accessfix-intellij-0.1.0.zip` with proper `META-INF/plugin.xml` layout. Plugin descriptor: `src/plugin.xml`.
+
+**`@tpt-accessfix/figma-plugin`** — Figma plugin. Icon at `assets/icon.png` (128×128 PNG). Manifest: `manifest.json`.
 
 ### Rules and Codemods
 

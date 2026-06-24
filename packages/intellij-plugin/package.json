@@ -7,9 +7,10 @@
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
+    "package": "pnpm build && node scripts/package.mjs",
     "dev": "tsc --watch",
     "lint": "tsc --noEmit",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist staging"
   },
   "dependencies": {},
   "devDependencies": {

@@ -3,6 +3,8 @@
   "id": "tpt-accessfix-plugin",
   "api": "1.0.0",
   "main": "dist/code.js",
+  "ui": "src/ui.html",
+  "icon": "assets/icon.png",
   "capabilities": [],
   "enableProposedApi": false,
   "editorType": ["figma"],
